@@ -1,0 +1,52 @@
+name: 投稿一条 Antigravity 经验 / Prompt
+description: 分享你在 Antigravity 中踩过的坑、机制发现、特性实测或高价值提示词（不会写 OKF 格式也没关系）
+title: "[Tip] "
+labels: ["new-tip"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢分享！填完下面几个框即可，维护者会按 OKF v0.3 格式整理入库，并在 `sources[].author` 中署名你的 GitHub ID。
+        > 请勿包含个人 API Key、账号隐私或灰色破解/补丁类内容。
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 经验分类
+      options:
+        - 踩坑与机制逆向（pitfalls）
+        - 特性实测与成熟度（capabilities）
+        - 实战提示词与模板（prompts）
+        - 其他（请说明）
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: 核心结论 / 提示词内容
+      description: 用尽量直接的话讲清你发现了什么，或直接贴出你的实战提示词。
+      placeholder: |
+        例如：
+        - 触发条件 / 当前模型与形态（IDE / 2.0 App / CLI）
+        - 实际现象或底层机制
+        - 你的避坑做法 / 完整提示词
+    validations:
+      required: true
+
+  - type: input
+    id: env_date
+    attributes:
+      label: 实测日期与环境（可选）
+      description: 方便标注时效与 `stale_after` 复测期。
+      placeholder: 例如：2026-11-28，Antigravity 2.0 / CLI v1.x，Neon 模型
+    validations:
+      required: false
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 复现步骤或参考依据（可选）
+      description: 可贴最小复现方法、脱敏日志片段或官方参考链接。
+    validations:
+      required: false

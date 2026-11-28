@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 查看贡献指南（含 AI 一键提 PR 玩法）
+    url: https://github.com/DeepVite/antigravity-tips/blob/main/CONTRIBUTING.md
+    about: 了解如何直接提交符合 OKF v0.3 规范的 Pull Request 或参与复测背书

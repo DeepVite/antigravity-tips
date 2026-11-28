@@ -34,7 +34,7 @@ description: Google Antigravity 实战经验笔记本的导航与维护 Skill（
 
 - **规范正本（内置）**：[`references/OKF-SPEC.md`](references/OKF-SPEC.md)
 - **OKF 官方源码仓库**：https://github.com/open-knowledge-format/open-knowledge-format
-- **配套校验与可视化工具**：https://github.com/scaccogatto/okf-skills
+- **配套校验与可视化工具**：https://github.com/ekar-is/okf-skills
 
 ### 目录分工（一概念一文件）
 

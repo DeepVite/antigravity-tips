@@ -1,0 +1,32 @@
+name: Validate OKF v0.3
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "notes/**"
+      - ".github/workflows/validate-okf.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "notes/**"
+      - ".github/workflows/validate-okf.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-okf:
+    name: OKF v0.3 strict + lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate notes/ bundle
+        uses: ekar-is/okf-skills@v1
+        with:
+          bundle: notes
+          strict: "true"
+          lint: "true"

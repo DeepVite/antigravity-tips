@@ -1,0 +1,37 @@
+name: 反馈旧笔记已过时 / 官方已变更
+description: 当 Antigravity 新版本修复了某个坑、改了底层行为，或某篇笔记已到 stale_after 需要复测时提交
+title: "[Stale] "
+labels: ["stale-check"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antigravity 迭代很快，非常感谢帮忙纠偏！核实后我们会更新笔记，或按 OKF v0.3 标记 `status: deprecated` 并记录替代方案。
+
+  - type: input
+    id: note_path
+    attributes:
+      label: 涉及哪篇笔记？
+      description: 填写笔记路径或标题。
+      placeholder: 例如：notes/pitfalls/subagent-model-mapping.md
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status_type
+    attributes:
+      label: 复测结果
+      options:
+        - 官方已修复 / 行为已改变（需更新或标记 deprecated）
+        - 实机复测仍然有效（可续期 stale_after 并追加 verified）
+        - 原描述有细节偏差（需修正）
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: 新的实测现象与日期
+      description: 请说明你的实测日期、版本/模型，以及观察到的最新行为。
+    validations:
+      required: true

@@ -1,5 +1,9 @@
 # antigravity-tips
 
+[![Validate OKF v0.3](https://github.com/DeepVite/antigravity-tips/actions/workflows/validate-okf.yml/badge.svg)](https://github.com/DeepVite/antigravity-tips/actions/workflows/validate-okf.yml)
+[![OKF v0.3](https://img.shields.io/badge/OKF-v0.3-6E56CF.svg)](references/OKF-SPEC.md)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+
 > **Google Antigravity 实战经验笔记本 + Agent Skill 导航层** —— 底层采用完整 **OKF v0.3（Open Knowledge Format）** 知识包格式，人可直接当 Markdown 笔记本读，AI Agent 可按需渐进式查阅、核验时效并持续追加新笔记。
 
 ## 定位与设计
@@ -60,7 +64,7 @@ git clone https://github.com/DeepVite/antigravity-tips.git
 ## OKF v0.3 规范与工具链
 
 - **OKF 官方仓库（v0.3 规范源码）**：[open-knowledge-format/open-knowledge-format](https://github.com/open-knowledge-format/open-knowledge-format)（Apache-2.0，本仓 [`references/OKF-SPEC.md`](references/OKF-SPEC.md) 同步自 commit `527e81a`）
-- **OKF 校验与可视化工具链**：[scaccogatto/okf-skills](https://github.com/scaccogatto/okf-skills)（MIT，安装：`npx skills add scaccogatto/okf-skills`）
+- **OKF 校验与可视化工具链**：[ekar-is/okf-skills](https://github.com/ekar-is/okf-skills)（MIT，安装：`npx skills add ekar-is/okf-skills`）
 
 安装 `okf-skills` 后，可直接对 `notes/` 做严格校验或生成交互式知识图谱：
 
@@ -72,6 +76,14 @@ uv run <okf-skills>/skills/validate/scripts/okf_validate.py notes --strict --lin
 uv run <okf-skills>/skills/visualize/scripts/okf_visualize.py notes -o notes/viz.html \
   --title "Antigravity Tips" --link "https://github.com/DeepVite/antigravity-tips"
 ```
+
+## 参与共建（Contributing）
+
+欢迎社区一起沉淀 Antigravity 的一线实测经验、避坑发现与实战提示词！详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)：
+
+- **直接提 PR**：Fork 后按 [`SKILL.md`](SKILL.md) 内的 OKF v0.3 模板新增或更新 `notes/`（也可直接让你的 AI 助手读取本仓 `SKILL.md` 自动写好）；PR 会由 GitHub Actions 自动执行 `--strict --lint` 校验。
+- **零门槛提 Issue**：不想折腾 Git，可直接用 [投稿新经验模板](https://github.com/DeepVite/antigravity-tips/issues/new?template=submit-tip.yml) 或 [反馈旧笔记过时模板](https://github.com/DeepVite/antigravity-tips/issues/new?template=report-stale.yml) 提交。
+- **同行复测背书**：实机验证已有笔记后，欢迎提 PR 在 `verified` 追加你的 `"human:<GitHubID>"` 签字并顺延 `stale_after`。
 
 ## 许可协议
 
