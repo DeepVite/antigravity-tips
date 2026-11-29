@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity 指令速学互动指南</title>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --placeholder: #94a3b8;
+      --code-foreground: #0f172a;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #7c3aed;
+      --chart-4: #ea580c;
+      --chart-5: #e11d48;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --background: #0b1120;
+        --content: #111827;
+        --card: #161f33;
+        --border: #26334d;
+        --card-border: #23304a;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --code-foreground: #e2e8f0;
+        --primary: #60a5fa;
+        --primary-foreground: #0b1120;
+        --secondary: #1e293b;
+        --secondary-foreground: #e2e8f0;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --chart-1: #60a5fa;
+        --chart-2: #2dd4bf;
+        --chart-3: #a78bfa;
+        --chart-4: #fb923c;
+        --chart-5: #fb7185;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --background: #0b1120;
+      --content: #111827;
+      --card: #161f33;
+      --border: #26334d;
+      --card-border: #23304a;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --code-foreground: #e2e8f0;
+      --primary: #60a5fa;
+      --primary-foreground: #0b1120;
+      --secondary: #1e293b;
+      --secondary-foreground: #e2e8f0;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-2: #2dd4bf;
+      --chart-3: #a78bfa;
+      --chart-4: #fb923c;
+      --chart-5: #fb7185;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    .container {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-compact {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .subbox {
+      background: var(--content);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted-foreground);
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--muted-foreground);
+    }
+
+    .inline-code {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--content);
+      color: var(--code-foreground);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .theme-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--foreground);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--primary); }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--foreground);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    .panel { display: flex; flex-direction: column; gap: 14px; }
+    .hidden { display: none !important; }
+
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .row-gap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .muted { color: var(--muted-foreground); }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13px; }
+    .text-base { font-size: 15px; }
+    .font-bold { font-weight: 700; }
+    .font-semi { font-weight: 600; }
+
+    .pill-tag {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      font-weight: 500;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .badge-app {
+      background: color-mix(in srgb, var(--chart-1) 15%, transparent);
+      color: var(--chart-1);
+      border: 1px solid color-mix(in srgb, var(--chart-1) 35%, transparent);
+    }
+    .badge-cli {
+      background: color-mix(in srgb, var(--chart-2) 15%, transparent);
+      color: var(--chart-2);
+      border: 1px solid color-mix(in srgb, var(--chart-2) 35%, transparent);
+    }
+    .badge-ide {
+      background: color-mix(in srgb, var(--chart-3) 15%, transparent);
+      color: var(--chart-3);
+      border: 1px solid color-mix(in srgb, var(--chart-3) 35%, transparent);
+    }
+    .badge-paid {
+      background: color-mix(in srgb, var(--warning) 15%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 38%, transparent);
+    }
+
+    /* Scenario grid */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .scenario-tile {
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--foreground);
+      transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
+    .scenario-tile:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .scenario-tile.active {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 11%, var(--card));
+    }
+
+    .scenario-cmd {
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .truncate {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cmd-chip-lg {
+      font-size: 15px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .divider-bottom {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .divider-top {
+      padding-top: 10px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .flow-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .flow-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .flow-node {
+      width: 100%;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--content);
+      border: 1px solid var(--border);
+    }
+    .flow-node.accent {
+      background: color-mix(in srgb, var(--primary) 12%, var(--content));
+      border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+    }
+
+    .flow-arrow {
+      color: var(--muted-foreground);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .copy-box {
+      background: var(--content);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-secondary {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--primary); }
+
+    .btn-primary {
+      flex-shrink: 0;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+
+    /* Pills & filters */
+    .chip-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .chip-pill:hover { border-color: var(--primary); }
+    .chip-pill.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    .chip-sq {
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--foreground);
+      cursor: pointer;
+    }
+    .chip-sq:hover { border-color: var(--primary); }
+    .chip-sq.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    /* Compare grids */
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+    .compare-col {
+      background: var(--content);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bullet-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .bullet-list strong { color: var(--foreground); }
+
+    /* Search & cheatsheet */
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      background: var(--content);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      outline: none;
+    }
+    .search-input::placeholder { color: var(--placeholder); }
+    .search-input:focus { border-color: var(--primary); }
+
+    .cmd-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 140ms ease;
+    }
+    .cmd-card:hover, .cmd-card.open { border-color: var(--primary); }
+
+    /* Quiz */
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--content);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 260ms ease;
+    }
+
+    .quiz-opt {
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--foreground);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 10%, var(--card));
+    }
+    .quiz-opt:disabled { cursor: default; }
+    .quiz-opt.correct {
+      border-color: var(--success);
+      background: color-mix(in srgb, var(--success) 16%, var(--card));
+    }
+    .quiz-opt.wrong {
+      border-color: var(--error);
+      background: color-mix(in srgb, var(--error) 14%, var(--card));
+    }
+
+    .svg-wrap {
+      background: var(--content);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+    }
+
+    .fade-in { animation: fadeIn 180ms ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+    .stack-md { display: flex; flex-direction: column; gap: 14px; }
+
+    @media (max-width: 900px) {
+      .scenario-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+      .scenario-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-5, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .flow-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow-arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="card">
+      <div class="header-top">
+        <div>
+          <div class="brand-row">
+            <span class="brand-icon mono">/</span>
+            <h1>Antigravity 指令速学指南</h1>
+            <span class="pill-tag">3 分钟上手 · 离线可用</span>
+          </div>
+          <p class="subtitle">
+            在输入框敲 <code class="inline-code">/</code> 呼出菜单。记住总口诀：<strong>深用 /boost · 广用 /swarm · 巨用 /teamwork · 批用 /run-workflow</strong>。
+          </p>
+        </div>
+        <div class="header-actions">
+          <span class="badge badge-app">App 桌面版</span>
+          <span class="badge badge-cli">CLI 终端</span>
+          <span class="badge badge-ide">IDE 插件</span>
+          <button id="theme-toggle" class="theme-btn" title="切换浅色/深色主题">🌓 切换主题</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="scenarios"><span>🎯</span><span>按场景秒选</span></button>
+        <button class="tab-btn" data-tab="compare"><span>⚔️</span><span>易混对比</span></button>
+        <button class="tab-btn" data-tab="cheatsheet"><span>🗂️</span><span>全量速查</span></button>
+        <button class="tab-btn" data-tab="quiz"><span>🎮</span><span>30秒测验</span></button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: SCENARIOS -->
+    <section id="tab-scenarios" class="panel fade-in">
+      <div class="row-between">
+        <h2>👇 点一下你现在想做的事，下方立刻给出通俗比喻 + 流程图 + 照抄示例</h2>
+        <span class="text-xs muted">掌握这 10 个场景 = 搞定 90% 日常</span>
+      </div>
+
+      <div id="scenario-grid" class="scenario-grid"></div>
+      <div id="scenario-stage" class="card"></div>
+
+      <div class="card-compact row-gap text-xs">
+        <span style="font-size:15px;">💡</span>
+        <span><strong>隐藏技巧：</strong>你装的每个自定义 <strong>Skill</strong> 也会自动变成 <code class="inline-code">/skill名</code> 指令；敲 <code class="inline-code">@</code> 可直接引用文件/规则/历史对话。</span>
+      </div>
+    </section>
+
+    <!-- TAB 2: COMPARE -->
+    <section id="tab-compare" class="panel hidden fade-in">
+      <div class="row-gap" id="compare-pills">
+        <button class="chip-pill active" data-cmp="heavy">🔥 5 大重型指令总览</button>
+        <button class="chip-pill" data-cmp="swarm-teamwork">🤝 swarm vs teamwork</button>
+        <button class="chip-pill" data-cmp="workflow-teamwork">⚙️ run-workflow vs teamwork</button>
+        <button class="chip-pill" data-cmp="planning">🧭 plan vs grill-me</button>
+        <button class="chip-pill" data-cmp="timing">⏰ schedule vs automation</button>
+        <button class="chip-pill" data-cmp="context">🧵 上下文 4 件套</button>
+      </div>
+
+      <div id="compare-stage" class="card"></div>
+    </section>
+
+    <!-- TAB 3: CHEATSHEET -->
+    <section id="tab-cheatsheet" class="panel hidden fade-in">
+      <div class="card-compact stack-md">
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="text" placeholder="搜指令或用途（如：定时、diff、压缩、甲方、流水线...）" />
+          <div class="row-gap">
+            <button id="scope-core" class="chip-sq active">核心必学</button>
+            <button id="scope-all" class="chip-sq">显示全部</button>
+          </div>
+        </div>
+
+        <div class="row-between divider-top">
+          <div id="cat-filters" class="row-gap"></div>
+          <div id="surface-filters" class="row-gap">
+            <button class="chip-sq active" data-surf="all">全平台</button>
+            <button class="chip-sq" data-surf="App">App</button>
+            <button class="chip-sq" data-surf="CLI">CLI</button>
+            <button class="chip-sq" data-surf="IDE">IDE</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-between text-xs muted" style="padding:0 4px;">
+        <span id="cheat-count">显示 15 条指令</span>
+        <span>点击任意卡片查看通俗原理解析与示例</span>
+      </div>
+
+      <div id="cheat-grid" class="grid-3"></div>
+    </section>
+
+    <!-- TAB 4: QUIZ -->
+    <section id="tab-quiz" class="panel hidden fade-in">
+      <div id="quiz-container" class="card"></div>
+    </section>
+
+  </div>
+
+  <div id="toast" class="toast">已复制到剪贴板 ✓</div>
+
+  <script>
+    // ===================== THEME =====================
+    (function initTheme() {
+      const root = document.documentElement;
+      const btn = document.getElementById("theme-toggle");
+      let saved = null;
+      try { saved = localStorage.getItem("agy-guide-theme"); } catch (_) {}
+      if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
+
+      btn.addEventListener("click", () => {
+        const isDark = root.getAttribute("data-theme") === "dark" ||
+          (!root.getAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        const next = isDark ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("agy-guide-theme", next); } catch (_) {}
+      });
+    })();
+
+    // ===================== DATA =====================
+    const SCENARIOS = [
+      {
+        id: "unclear",
+        icon: "🧭",
+        short: "需求还不清",
+        tagline: "先对齐方案再动手",
+        metaphor: "先问清楚再签字开工",
+        cmds: ["/grill-me", "/plan"],
+        combo: "/plan /grill-me",
+        surfaces: ["App", "CLI", "IDE"],
+        paid: false,
+        oneLiner: "怕 AI 理解跑偏？让它先逐题拷问你，再出可审批的实施计划。",
+        flow: [
+          { label: "读代码自查", sub: "能查的不问你" },
+          { label: "逐题给推荐答案", sub: "/grill-me 访谈", accent: true },
+          { label: "出计划卡片", sub: "/plan 不改代码", accent: true },
+          { label: "你点 Proceed", sub: "确认后再施工" }
+        ],
+        example: "/plan /grill-me 给书签 API 加上按用户分级的限流功能",
+        tip: "只想要访谈直接干 → 单用 /grill-me；只想先看书面方案 → 单用 /plan；重要改动直接叠 Buff：/plan /grill-me。"
+      },
+      {
+        id: "hardbug",
+        icon: "🧠",
+        short: "死磕硬骨头",
+        tagline: "深挖难题 · 红蓝攻关室",
+        metaphor: "红蓝对抗解题室（深）",
+        cmds: ["/boost"],
+        surfaces: ["App", "CLI", "IDE"],
+        paid: true,
+        oneLiner: "问题「难而深」时用它：并发死锁、诡异 Bug、复杂算法——多个子代理轮番实现、找茬击穿、重测。",
+        flow: [
+          { label: "首轮排查/实现", sub: "写候选方案+跑测试" },
+          { label: "挑战者找漏洞", sub: "专门击穿上一轮代码", accent: true },
+          { label: "修复并重验", sub: "多轮迭代闭环" },
+          { label: "主控抽检交付", sub: "证据全绿才交卷", accent: true }
+        ],
+        example: "/boost 排查连接池高并发时的间歇性死锁并给出线程安全修复",
+        tip: "记住口诀：问题「难而深」用 /boost；任务「广而散」用 /swarm；工程「巨而长」用 /teamwork。"
+      },
+      {
+        id: "parallel",
+        icon: "🐝",
+        short: "拆块并行干",
+        tagline: "拉工作群 · 经理随时对接",
+        metaphor: "现场拉工作群 + 专职对接经理（广）",
+        cmds: ["/swarm"],
+        surfaces: ["App", "CLI"],
+        paid: false,
+        oneLiner: "当前对话变你的专职项目经理（不写代码时刻有空回你），拉出具名工人并行干活，共享留言板 + 验收官把关。",
+        flow: [
+          { label: "专职经理拆分", sub: "随时接你改需求" },
+          { label: "@worker 并行干", sub: "改当前项目/独立副本", accent: true },
+          { label: "全员实时工作群", sub: "可随时 @个人 叮嘱/换模型" },
+          { label: "@verifier 验货", sub: "支持跨模型交叉审查", accent: true }
+        ],
+        example: "/swarm 并行给 date.ts 和 currency.ts 补单元测试，配一个 verifier 跑通全部测试",
+        tip: "全套餐可用！你边跑边聊、随时插手改需求或给某个成员换模型；CLI 按 Alt+S 或 /swarm board 看实时大屏。"
+      },
+      {
+        id: "mega",
+        icon: "🏗️",
+        short: "跨天大工程",
+        tagline: "外包工程部 · 甩手甲方",
+        metaphor: "签完验收合同的甩手甲方模式（巨）",
+        cmds: ["/teamwork"],
+        surfaces: ["App", "CLI", "IDE"],
+        paid: true,
+        oneLiner: "先访谈把需求与验收合同签死，批完后尽量零打扰按里程碑自动推进几小时到几天，四重审计完直接交成品。",
+        flow: [
+          { label: "Phase 1 签合同", sub: "访谈定需求与验收标准" },
+          { label: "独立隔离工区", sub: "~/teamwork_projects/" },
+          { label: "里程碑自动接班", sub: "换新经理防上下文变笨", accent: true },
+          { label: "四道审计铁闸", sub: "Critic/Challenger/Auditor", accent: true }
+        ],
+        example: "/teamwork 将整个支付服务从 v1 REST 迁移到 v2 gRPC，并保证 100% 回归测试通过",
+        tip: "不是绝对锁死不能改，真要喊停/插话也行，但初衷就是前期谈死、中途免打扰。小任务直接用 /swarm 更轻快。"
+      },
+      {
+        id: "batch",
+        icon: "⚙️",
+        short: "批量流水线",
+        tagline: "写死 Python 脚本可复用",
+        metaphor: "代码写死的确定性流水线（批）",
+        cmds: ["/run-workflow"],
+        surfaces: ["App", "CLI"],
+        paid: false,
+        oneLiner: "AI 写一段 Python 编排脚本，你审批后严格按 parallel() 并发 / pipeline() 串行批量跑完，脚本还能存盘复用。",
+        flow: [
+          { label: "生成 Python 脚本", sub: "步骤写死，你审后才跑" },
+          { label: "并发 / 串行阶段", sub: "parallel() & pipeline()", accent: true },
+          { label: "子代理互不可见", sub: "按 JSON Schema 回传" },
+          { label: "结构化汇总", sub: "脚本可存盘下次再跑", accent: true }
+        ],
+        example: "/run-workflow 找出本分支改动的所有 TS 文件，并发逐个审查错误处理并汇总成表",
+        tip: "步骤清晰、批量机械活、以后还想重复跑 → 用 /run-workflow（全套餐）；需要自主探索的大工程 → 用 /teamwork。"
+      },
+      {
+        id: "overnight",
+        icon: "🎯",
+        short: "不达标别停",
+        tagline: "自主续跑直到验收",
+        metaphor: "死磕到底的独行侠",
+        cmds: ["/goal"],
+        surfaces: ["App", "CLI", "IDE"],
+        paid: false,
+        oneLiner: "防止 AI 干一半就汇报「先做了一部分」。自动拦截提前收工，直到真证据达标。",
+        flow: [
+          { label: "写清完成标准", sub: "如：全部单测通过" },
+          { label: "AI 试图结束回合", sub: "触发 Goal 拦截钩子", accent: true },
+          { label: "对照清单自查", sub: "核对真实命令输出" },
+          { label: "全部达标才放行", sub: "或你说停止才取消", accent: true }
+        ],
+        example: "/goal 把鉴权模块从 Cookie 迁到 OAuth2，直到 npm test 与 build 全部 0 报错",
+        tip: "成败关键是「写出可验证的验收标准」。想随时叫停，发一句「停止当前目标」即可。"
+      },
+      {
+        id: "sideq",
+        icon: "💬",
+        short: "中途插嘴查",
+        tagline: "不打断主线的旁路问答",
+        metaphor: "不占主线的顺手小抄",
+        cmds: ["/btw"],
+        surfaces: ["App", "CLI", "IDE"],
+        paid: false,
+        oneLiner: "主线还在跑测试，你顺手查个函数定义——只读分叉查完就走，绝不污染主对话上下文。",
+        flow: [
+          { label: "主对话继续跑", sub: "零中断" },
+          { label: "复制当前上下文", sub: "侧边新开只读分叉", accent: true },
+          { label: "实查文件代码", sub: "不靠瞎猜" },
+          { label: "不回写主历史", sub: "省 Token 保持干净", accent: true }
+        ],
+        example: "/btw 刚才那个重试逻辑在哪个文件？最大重试次数设的几？",
+        tip: "App 里会开在右侧 Side Question 标签页且支持追问；CLI 里以悬浮卡片显示。"
+      },
+      {
+        id: "timer",
+        icon: "⏰",
+        short: "定时盯盘/日报",
+        tagline: "临时闹钟 vs 后台常驻",
+        metaphor: "临时闹钟 vs 24h 值班机器人",
+        cmds: ["/schedule", "/automation"],
+        surfaces: ["App", "CLI", "IDE"],
+        paid: false,
+        oneLiner: "当前对话 10 分钟后回头看 CI 用 /schedule；每天早上无人值守跑巡检用 /automation。",
+        flow: [
+          { label: "/schedule", sub: "当前会话闹钟/轮询", accent: true },
+          { label: "不阻塞当前聊天", sub: "到点高优唤醒" },
+          { label: "/automation (App)", sub: "关窗也照跑的定时任务", accent: true },
+          { label: "每次全新会话", sub: "试跑录制最小权限" }
+        ],
+        example: "/schedule 每 2 分钟查一次 PR #482 的 CI 状态，绿了告诉我，最多查 30 分钟",
+        tip: "一句话区分：带着当前聊天记忆的临时盯盘 → /schedule；长期常驻的日程机器人 → /automation。"
+      },
+      {
+        id: "web",
+        icon: "🌐",
+        short: "自动点网页验UI",
+        tagline: "浏览器子代理实战",
+        metaphor: "专职前端测试员",
+        cmds: ["/browser"],
+        surfaces: ["App", "CLI", "IDE"],
+        paid: false,
+        oneLiner: "派专职浏览器代理打开页面、点按钮、抓控制台报错、截屏验证 UI 效果。",
+        flow: [
+          { label: "派发浏览器代理", sub: "App 内置 / CLI 调 Chrome" },
+          { label: "自动点击与填表", sub: "支持多标签并行", accent: true },
+          { label: "读 Console & 网络", sub: "定位真实前端报错" },
+          { label: "截屏回传验证", sub: "登录页可暂停交给你", accent: true }
+        ],
+        example: "/browser 打开 http://localhost:3000/dashboard，检查图表渲染并截屏确认无报错",
+        tip: "App 个人账号自带内置浏览器免装 Chrome；企业账号和 CLI 通过 Chrome DevTools 驱动本地 Chrome。"
+      },
+      {
+        id: "memory",
+        icon: "🧹",
+        short: "瘦身 & 记教训",
+        tagline: "省上下文 + 越用越聪明",
+        metaphor: "压缩打包 + 错题本",
+        cmds: ["/compact", "/learn"],
+        surfaces: ["App", "CLI", "IDE"],
+        paid: false,
+        oneLiner: "对话太长变慢用 /compact 一键摘要瘦身；刚教过 AI 的避坑经验用 /learn 存成永久规则。",
+        flow: [
+          { label: "/compact [下步指令]", sub: "旧步骤压成精准检查点", accent: true },
+          { label: "保留关键状态", sub: "保留结论/文件/产物" },
+          { label: "/learn [教训]", sub: "自动判别存 Rule 还是 Skill", accent: true },
+          { label: "先出提案再落盘", sub: "你审批后永久生效" }
+        ],
+        example: "/learn 本仓库跑 vitest 必须加 --pool=forks，否则并发会卡死",
+        tip: "带指令的 /compact 非常丝滑：例如「/compact 保留鉴权结论，接着写单测」，压缩完直接干下一步。"
+      }
+    ];
+
+    const ALL_COMMANDS = [
+      { cmd: "/plan", cat: "规划", core: true, surfaces: ["App", "CLI", "IDE"], paid: false,
+        short: "先摸清代码写实施计划，审批后再改",
+        detail: "只读调研代码库并输出结构化 Implementation Plan 产物，等你点 Proceed 批准后才动手改文件。",
+        example: "/plan 把登录中间件改成支持 OIDC 与 JWKS 缓存" },
+      { cmd: "/grill-me", cat: "规划", core: true, surfaces: ["App", "CLI", "IDE"], paid: false,
+        short: "逐题反向拷问需求，每题给推荐答案",
+        detail: "代码里能查到的绝不问你；针对模糊决策逐个抛出选择题，直到双方完全对齐。可叠加 /plan /grill-me。",
+        example: "/grill-me 给项目加上多租户权限隔离" },
+      { cmd: "/goal", cat: "委托", core: true, surfaces: ["App", "CLI", "IDE"], paid: false,
+        short: "死磕到底的独行侠：证据达标前绝不收工",
+        detail: "开启目标模式：每当 AI 想提前结束，系统钩子会自动拦下让它核对清单和真实日志，直到全部达标。",
+        example: "/goal 修复所有失败的集成测试，直到 pytest 全部通过" },
+      { cmd: "/boost", cat: "委托", core: true, surfaces: ["App", "CLI", "IDE"], paid: true,
+        short: "红蓝攻关室：专克「深」难题与隐蔽 Bug",
+        detail: "三阶段红蓝对抗管线：初版实现 → 挑战者试图击穿并修复 → 主控独立抽检。问题「难而深」选它。",
+        example: "/boost 定位并修复缓存击穿导致的偶发空指针异常" },
+      { cmd: "/swarm", alias: "/swarm board", cat: "委托", core: true, surfaces: ["App", "CLI"], paid: false,
+        short: "拉工作群 + 随时对接经理：拆分「广」任务并行",
+        detail: "当前对话变专职经理随时接你改需求，具名 Worker 并行 + 实时留言板 + 可直连 @个人/跨模型验收。CLI 按 Alt+S 看看板。",
+        example: "/swarm 并行重构 auth、billing、notify 三个模块的日志格式并验证" },
+      { cmd: "/teamwork", cat: "委托", core: true, surfaces: ["App", "CLI", "IDE"], paid: true,
+        short: "甩手甲方工程部：先签验收合同再跨天推进",
+        detail: "Phase 1 访谈定验收标准，批完后进独立目录分里程碑自动跑（自动换经理防变笨）+ 四道审计铁闸把关。",
+        example: "/teamwork 设计并实现一个带完整基准测试的轻量 KV 存储引擎" },
+      { cmd: "/run-workflow", cat: "委托", core: true, surfaces: ["App", "CLI"], paid: false,
+        short: "确定性 Python 流水线：批量并发可存盘复用",
+        detail: "生成 Python 编排脚本（parallel/pipeline），审批后按代码严格跑完并按 JSON Schema 汇总，脚本可存盘下次再跑。",
+        example: "/run-workflow 并发扫描 packages/ 下每个子包的依赖漏洞并生成摘要" },
+      { cmd: "/browser", cat: "委托", core: true, surfaces: ["App", "CLI", "IDE"], paid: false,
+        short: "派浏览器子代理操作网页、查错、截屏",
+        detail: "App 个人版直驱内置浏览器（支持多标签并行），CLI 与企业版驱动本地 Chrome DevTools。",
+        example: "/browser 打开 localhost:5173 测试登录表单的错误提示并截图" },
+      { cmd: "/schedule", cat: "委托", core: true, surfaces: ["App", "CLI", "IDE"], paid: false,
+        short: "当前对话内的单次闹钟或周期轮询",
+        detail: "不阻塞聊天，到点自动高优唤醒当前代理（保留完整对话记忆）。适合等 CI、定时盯部署。",
+        example: "/schedule 10 分钟后检查 staging 部署日志，有报错就总结给我" },
+      { cmd: "/automation", cat: "委托", core: true, surfaces: ["App"], paid: false,
+        short: "对话式创建后台常驻定时机器人",
+        detail: "引导设定时区 Cron 与自包含指令，试跑录制最小权限；关掉对话甚至重启后照常独立定时触发。",
+        example: "/automation 每周一早上 9 点检查我的待审 PR 并汇总阻塞项" },
+      { cmd: "/btw", cat: "效率", core: true, surfaces: ["App", "CLI", "IDE"], paid: false,
+        short: "不打断主线，侧边只读分叉秒问小问题",
+        detail: "带着当前上下文只读查文件/代码回答，不会打断正在跑的任务，也不会写入主对话历史。",
+        example: "/btw 这个项目的环境变量默认从哪个文件加载？" },
+      { cmd: "/compact", cat: "会话", core: true, surfaces: ["App", "CLI"], paid: false,
+        short: "一键压缩长对话成检查点，释放上下文",
+        detail: "单发 /compact 压缩后暂停；发 /compact <下步指令> 压缩完立刻接着干，保留关键决策与文件状态。",
+        example: "/compact 保留刚才排查出的根因结论，现在开始写修复代码" },
+      { cmd: "/learn", cat: "定制", core: true, surfaces: ["App", "CLI", "IDE"], paid: false,
+        short: "把本轮纠错与经验固化成永久 Rule/Skill",
+        detail: "复盘你刚纠正过的坑，自动判断存为规则还是技能，先出提案文档等你批准再写入配置。",
+        example: "/learn 以后写 SQL 迁移脚本必须同时提供 down 回滚段" },
+      { cmd: "/generative_ui", cat: "效率", core: true, surfaces: ["App"], paid: false,
+        short: "把复杂内容画成可交互 HTML 图表/教学",
+        detail: "直接生成内嵌或侧边栏交互式 HTML 组件（流程图、可视化仪表盘、交互演示），替代大段纯文字。",
+        example: "/generative_ui 用交互流程图演示 OAuth2 PKCE 的完整握手过程" },
+      { cmd: "/plugin", alias: "/plugins", cat: "定制", core: true, surfaces: ["App", "CLI", "IDE"], paid: false,
+        short: "浏览市场并安装/启停插件包",
+        detail: "一键管理插件（打包了 Skills、Rules、MCP 与 Hooks）。CLI 还支持 /plugin install / list / disable。",
+        example: "/plugin" },
+      { cmd: "/antigravity-guide", cat: "效率", core: false, surfaces: ["App", "CLI"], paid: false,
+        short: "查官方文档解答 Antigravity 用法与配置",
+        detail: "自动检索官方说明与最新文档，回答关于 AGY App、CLI、IDE、SDK 的任何使用问题。",
+        example: "/antigravity-guide 怎么配置终端沙箱允许访问内网代理？" },
+      { cmd: "/agy-customizations", cat: "定制", core: false, surfaces: ["App", "CLI", "IDE"], paid: false,
+        short: "加载定制规范，协助写 Rule/Skill/Hook/MCP",
+        detail: "加载完整定制系统文档与目录优先级规范，让代理按正确 schema 帮你新建或排错扩展。",
+        example: "/agy-customizations 帮我写一个提交前自动跑 lint 的 JSON Hook" },
+      { cmd: "/mcp-app-development", cat: "定制", core: false, surfaces: ["App"], paid: false,
+        short: "开发/调试带交互界面的 MCP Apps",
+        detail: "加载 MCP Apps 开发指南，帮 MCP 工具挂载可在聊天或侧边栏渲染的 HTML 交互视图。",
+        example: "/mcp-app-development 给我的数据库查询 MCP 加上表格预览视图" },
+      { cmd: "/diff", cat: "会话", core: false, surfaces: ["CLI"], paid: false,
+        short: "打开交互式 Diff 审查器，支持逐行批注",
+        detail: "按工作区变更、Commit 或每轮 Agent 改动查看差异，可直接挂行级评论指导下一步修改。",
+        example: "/diff" },
+      { cmd: "/context", cat: "会话", core: false, surfaces: ["CLI"], paid: false,
+        short: "可视化查看当前上下文窗口占用构成",
+        detail: "展示系统指令、工具、消息、检查点各自占了多少 Token，配合 /compact 使用极佳。",
+        example: "/context" },
+      { cmd: "/resume", alias: "/switch", cat: "会话", core: false, surfaces: ["CLI"], paid: false,
+        short: "检索并切换回历史会话继续聊",
+        detail: "打开交互式会话选择器，支持按标题或工作区查找并恢复之前的对话线程。",
+        example: "/resume" },
+      { cmd: "/fork", alias: "/branch", cat: "会话", core: false, surfaces: ["CLI"], paid: false,
+        short: "把当前对话克隆成一条平行新分支",
+        detail: "想基于当前进度尝试另一种实现路线？分叉出去试错，互不干扰。支持 /fork <project_id>。",
+        example: "/fork" },
+      { cmd: "/rewind", alias: "/undo", cat: "会话", core: false, surfaces: ["CLI"], paid: false,
+        short: "把对话历史时光倒流回滚到之前某一步",
+        detail: "方向走歪了？一键回退到前面某条消息的状态重新下指令。",
+        example: "/rewind" },
+      { cmd: "/codesearch", alias: "/cs /search", cat: "效率", core: false, surfaces: ["CLI"], paid: false,
+        short: "不离开终端会话直接全仓交互搜代码",
+        detail: "打开内置交互式代码搜索面板，秒查符号与文本片段。",
+        example: "/cs AuthMiddleware" },
+      { cmd: "/voice", alias: "/record", cat: "效率", core: false, surfaces: ["CLI"], paid: false,
+        short: "语音实时对话 (/voice live) 或听写 (/record)",
+        detail: "F6 进入双向实时语音模式，F5 或 /record 语音转文字到输入框。SSH 远程可用 agy mic-serve 串流。",
+        example: "/voice live" },
+      { cmd: "/model", cat: "CLI配置", core: false, surfaces: ["CLI"], paid: false,
+        short: "切换默认模型，或单次临时借用其他模型",
+        detail: "不带参数打开模型选择器（含 Orchestrator）；带参数可单次调用而不改默认设置。",
+        example: "/model gemini-pro 帮我复核这段锁逻辑" },
+      { cmd: "/effort", cat: "CLI配置", core: false, surfaces: ["CLI"], paid: false,
+        short: "调节模型思考深度（low 到 max）",
+        detail: "按任务难度在响应速度与推理深度之间随时权衡。",
+        example: "/effort high" },
+      { cmd: "/permissions", cat: "CLI配置", core: false, surfaces: ["CLI"], paid: false,
+        short: "交互管理允许 / 询问 / 拒绝的工具权限规则",
+        detail: "配置哪些 shell 命令、文件读写或网络操作免审批直通，哪些一律拦截。",
+        example: "/permissions" },
+      { cmd: "/agents", cat: "CLI配置", core: false, surfaces: ["CLI"], paid: false,
+        short: "切换自定义 Agent 并监控后台子代理",
+        detail: "打开 Agent Manager 面板查看活跃子代理进度并审批其待决请求（Alt+J 速跳 / Ctrl+K 速批）。",
+        example: "/agents" },
+      { cmd: "/tasks", cat: "CLI配置", core: false, surfaces: ["CLI"], paid: false,
+        short: "查看和管理后台命令、定时任务日志",
+        detail: "打开 Task Manager 面板：按 k 终止任务，按 x 清理已完成项，Enter 看详情。",
+        example: "/tasks" },
+      { cmd: "/artifact", cat: "会话", core: false, surfaces: ["CLI"], paid: false,
+        short: "打开产物审查面板（快捷键 Ctrl+R）",
+        detail: "集中浏览并审批计划书、走查报告等 Artifact（面板内 Shift+A 可全部批准）。",
+        example: "/artifact" },
+      { cmd: "/usage", alias: "/quota", cat: "CLI配置", core: false, surfaces: ["CLI", "IDE"], paid: false,
+        short: "查看当前模型额度使用情况",
+        detail: "直观显示各模型配额消耗。亦支持 JetBrains、Android Studio、Zed、Xcode 插件。",
+        example: "/usage" },
+      { cmd: "/credits", cat: "CLI配置", core: false, surfaces: ["CLI"], paid: false,
+        short: "查看剩余 AI Credits 积分余额",
+        detail: "显示积分余额及充值入口，配合 settings.json 的 useG1Credits 在额度耗尽后自动续接。",
+        example: "/credits" },
+      { cmd: "/skills", cat: "定制", core: false, surfaces: ["CLI"], paid: false,
+        short: "浏览已加载的局部/全局 Skills，支持重载",
+        detail: "改完 SKILL.md 不用重启 CLI，直接运行 /skills reload 热刷新。",
+        example: "/skills reload" },
+      { cmd: "/mcp", cat: "定制", core: false, surfaces: ["CLI"], paid: false,
+        short: "打开 MCP 服务器管理面板",
+        detail: "检查已连接的 MCP 工具状态、重连或排查异常服务。",
+        example: "/mcp" },
+      { cmd: "/hooks", cat: "定制", core: false, surfaces: ["CLI"], paid: false,
+        short: "查看当前生效的 JSON 生命周期脚本钩子",
+        detail: "浏览所有前置校验、后置格式化等自定义 Hook 配置。",
+        example: "/hooks" },
+      { cmd: "/config", alias: "/settings", cat: "CLI配置", core: false, surfaces: ["CLI"], paid: false,
+        short: "交互式编辑 settings.json 全部选项",
+        detail: "可视化改配色主题、沙箱开关、执行模式、详细度等，自动回写配置。",
+        example: "/config" },
+      { cmd: "/remote-control", cat: "CLI配置", core: false, surfaces: ["CLI"], paid: false,
+        short: "开启/关闭网页端远程遥控当前终端会话",
+        detail: "在手机或别的电脑浏览器里实时盯进度、批权限，代码仍在本地工作站跑。",
+        example: "/remote-control on" },
+      { cmd: "/clear", alias: "/new", cat: "会话", core: false, surfaces: ["CLI"], paid: false,
+        short: "清屏并开启全新空白对话",
+        detail: "彻底重置当前上下文，开始一个互不相关的新话题。",
+        example: "/clear" },
+      { cmd: "/rename", cat: "会话", core: false, surfaces: ["CLI"], paid: false,
+        short: "给当前会话起个好认的名字",
+        detail: "方便以后用 /resume 快速检索。",
+        example: "/rename 支付模块重构" },
+      { cmd: "/add-dir", cat: "CLI配置", core: false, surfaces: ["CLI"], paid: false,
+        short: "动态把额外目录加入当前工作区",
+        detail: "跨仓库联调时免重启直接授权访问第二个文件夹。",
+        example: "/add-dir ../shared-types" },
+      { cmd: "/copy", cat: "效率", core: false, surfaces: ["CLI"], paid: false,
+        short: "复制最近回复、第 n 条回复或 /btw 答案",
+        detail: "省去鼠标框选，支持 /copy、/copy 2 或 /copy btw 一键入剪贴板。",
+        example: "/copy btw" },
+      { cmd: "/open", cat: "效率", core: false, surfaces: ["CLI"], paid: false,
+        short: "用系统默认外部编辑器打开指定文件",
+        detail: "快速跳去编辑器看或手动精修某个文件。",
+        example: "/open src/server.ts" },
+      { cmd: "/keybindings", cat: "CLI配置", core: false, surfaces: ["CLI"], paid: false,
+        short: "自定义终端快捷键映射",
+        detail: "打开交互式快捷键编辑器按个人习惯改键。",
+        example: "/keybindings" },
+      { cmd: "/statusline", cat: "CLI配置", core: false, surfaces: ["CLI"], paid: false,
+        short: "开关或自定义底部状态栏脚本",
+        detail: "把实时模型、Token、目录 JSON 喂给自定义脚本渲染炫酷状态栏。",
+        example: "/statusline" },
+      { cmd: "/title", cat: "CLI配置", core: false, surfaces: ["CLI"], paid: false,
+        short: "开关终端窗口动态标题更新",
+        detail: "多开终端窗口时一眼看清哪个在跑什么任务。",
+        example: "/title on" },
+      { cmd: "/changelog", cat: "CLI配置", core: false, surfaces: ["CLI"], paid: false,
+        short: "在终端里交互查阅 CLI 版本更新日志",
+        detail: "第一时间看新版本加了什么好用的指令或修复。",
+        example: "/changelog" },
+      { cmd: "/help", cat: "CLI配置", core: false, surfaces: ["CLI"], paid: false,
+        short: "弹出内置命令与快捷键速查面板",
+        detail: "终端里忘掉快捷键时随手一敲即看。",
+        example: "/help" },
+      { cmd: "/exit", alias: "/quit", cat: "CLI配置", core: false, surfaces: ["CLI"], paid: false,
+        short: "退出 CLI 回到系统终端（亦支持 /logout、/feedback）",
+        detail: "安全退出当前 TUI；如需清除登录凭据用 /logout，提产品建议用 /feedback。",
+        example: "/exit" }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        q: "你想给项目加个权限系统，但自己也没想清楚细节，希望 AI 先一题一题问你并给出推荐选项。",
+        opts: ["/grill-me", "/boost", "/compact", "/btw"],
+        ans: 0,
+        why: "/grill-me 专门做「先访谈对齐」，代码里能查的它自己查，只问需要你拍板的问题。想顺便出方案审批可叠用 /plan /grill-me。"
+      },
+      {
+        q: "AI 正在跑一个 5 分钟的大重构，你突然想查一下「重试次数配置在哪个文件」，但不想打断它，也不想把杂音塞进主对话。",
+        opts: ["/fork", "/btw", "/schedule", "/diff"],
+        ans: 1,
+        why: "/btw 会基于当前上下文开一条只读旁路去查真实代码，完全不中断主线、也不污染主对话历史。"
+      },
+      {
+        q: "遇到一个极隐蔽的多线程死锁 Bug，普通对话反复改不对，需要多个子代理互相挑战找茬并反复自测。",
+        opts: ["/plan", "/swarm", "/boost", "/learn"],
+        ans: 2,
+        why: "口诀：问题「深」用 /boost（红蓝对抗多轮攻关）；任务「广」用 /swarm；工程「巨」用 /teamwork。"
+      },
+      {
+        q: "你要同时给 4 个互不干扰的模块补单测，希望有个经理随时听你调整需求，还能看实时工作群并指定验收官换模型交叉审查。",
+        opts: ["/teamwork", "/swarm", "/boost", "/automation"],
+        ans: 1,
+        why: "/swarm = 现场拉工作群 + 随时对接的专职经理，全套餐可用；签合同甩手外包给跨天工程部才是 /teamwork。"
+      },
+      {
+        q: "步骤非常清楚：每次发版前都要找出所有改动的 TS 文件，并发逐个查异常处理并按固定表格汇总，希望这套流程存下来下次复用。",
+        opts: ["/teamwork", "/goal", "/run-workflow", "/swarm"],
+        ans: 2,
+        why: "/run-workflow 是代码写死的确定性 Python 流水线，并发/串行规则透明且脚本可存盘反复跑。"
+      },
+      {
+        q: "你希望「每天早上 9 点」就算没开对话窗口，AI 也自动在后台巡检昨天的新增 Issue 并生成一份日报。",
+        opts: ["/schedule", "/goal", "/automation", "/run-workflow"],
+        ans: 2,
+        why: "关掉对话仍要长期无人值守运行 → 用 /automation（App 专属）；当前对话里的临时闹钟/轮询才用 /schedule。"
+      },
+      {
+        q: "刚才踩了半小时坑才教会 AI 这个仓库的特殊编译参数，你希望以后所有新对话 AI 都能自动记住这件事。",
+        opts: ["/compact", "/learn", "/plan", "/skills"],
+        ans: 1,
+        why: "/learn 会把本轮会话中的纠错和关键经验提炼成提案，经你批准后永久写入 Rule 或 Skill。"
+      }
+    ];
+
+    // ===================== HELPERS =====================
+    function renderBadges(surfaces, paid) {
+      let html = surfaces.map(s => {
+        const cls = s === "App" ? "badge-app" : s === "CLI" ? "badge-cli" : "badge-ide";
+        return `<span class="badge ${cls}">${s}</span>`;
+      }).join("");
+      if (paid) html += `<span class="badge badge-paid">付费版</span>`;
+      return html;
+    }
+
+    function copyText(text) {
+      const showToast = () => {
+        const t = document.getElementById("toast");
+        t.style.opacity = "1";
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => { t.style.opacity = "0"; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showToast).catch(() => fallbackCopy(text, showToast));
+      } else {
+        fallbackCopy(text, showToast);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    // ===================== TAB 1: SCENARIOS =====================
+    let activeScenarioId = SCENARIOS[0].id;
+
+    function renderScenarioGrid() {
+      const grid = document.getElementById("scenario-grid");
+      grid.innerHTML = SCENARIOS.map(s => `
+        <button data-sid="${s.id}" class="scenario-tile ${s.id === activeScenarioId ? "active" : ""}">
+          <div class="row-between" style="width:100%;">
+            <span style="font-size:20px;line-height:1;">${s.icon}</span>
+            <span class="mono scenario-cmd">${s.cmds[0]}</span>
+          </div>
+          <div style="width:100%;min-width:0;">
+            <div class="text-sm font-semi">${s.short}</div>
+            <div class="text-xs muted truncate" style="margin-top:2px;">${s.tagline}</div>
+          </div>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll("[data-sid]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeScenarioId = btn.dataset.sid;
+          renderScenarioGrid();
+          renderScenarioStage();
+        });
+      });
+    }
+
+    function renderScenarioStage() {
+      const s = SCENARIOS.find(x => x.id === activeScenarioId);
+      const stage = document.getElementById("scenario-stage");
+      const cmdChips = s.cmds.map(c => `<span class="mono cmd-chip-lg">${c}</span>`)
+        .join(`<span class="text-xs muted font-semi">+</span>`);
+
+      const comboHtml = s.combo
+        ? `<span class="inline-code">王炸组合：<strong>${s.combo}</strong></span>`
+        : `<span class="inline-code">比喻：<strong>${s.metaphor}</strong></span>`;
+
+      const flowHtml = s.flow.map((step, i) => `
+        <div class="flow-item">
+          <div class="flow-node ${step.accent ? "accent" : ""}">
+            <div class="text-xs font-semi">${i + 1}. ${step.label}</div>
+            <div class="text-xs muted" style="margin-top:2px;">${step.sub}</div>
+          </div>
+          ${i < s.flow.length - 1 ? `<span class="flow-arrow">→</span>` : ""}
+        </div>
+      `).join("");
+
+      stage.innerHTML = `
+        <div class="fade-in stack-md">
+          <div class="row-between divider-bottom">
+            <div class="row-gap">
+              <span style="font-size:22px;">${s.icon}</span>
+              ${cmdChips}
+              ${comboHtml}
+            </div>
+            <div class="row-gap">${renderBadges(s.surfaces, s.paid)}</div>
+          </div>
+
+          <div class="text-base font-semi">${s.oneLiner}</div>
+
+          <div class="stack-sm">
+            <div class="text-xs font-semi muted">执行原理一目了然</div>
+            <div class="flow-row">${flowHtml}</div>
+          </div>
+
+          <div class="copy-box">
+            <div style="min-width:0;">
+              <div class="text-xs muted" style="margin-bottom:4px;">直接照抄示例</div>
+              <code class="mono text-sm" style="color:var(--code-foreground);word-break:break-word;">${escapeHtml(s.example)}</code>
+            </div>
+            <button id="copy-scenario-btn" class="btn-secondary">复制</button>
+          </div>
+
+          <div class="subbox row-gap text-xs muted" style="align-items:flex-start;flex-wrap:nowrap;">
+            <span style="flex-shrink:0;">⚡</span>
+            <span>${s.tip}</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("copy-scenario-btn").addEventListener("click", () => copyText(s.example));
+    }
+
+    // ===================== TAB 2: COMPARE =====================
+    let activeCompare = "heavy";
+
+    function renderCompare() {
+      const stage = document.getElementById("compare-stage");
+      if (activeCompare === "heavy") {
+        const items = [
+          { cmd: "/goal", badge: "独行死磕", color: "var(--chart-1)", paid: false,
+            when: "目标明确，但步骤多怕 AI 半路收工",
+            how: "单主线自动拦截提前结束，靠真实日志自检",
+            notFor: "不需要拆人并行的长流程最稳" },
+          { cmd: "/boost", badge: "红蓝攻关（深）", color: "var(--chart-5)", paid: true,
+            when: "问题「难而深」：并发死锁、算法、诡异 Bug",
+            how: "初版实现 → 挑战者击穿找茬 → 修复重验",
+            notFor: "简单增删改查杀鸡用牛刀" },
+          { cmd: "/swarm", badge: "工作群经理（广）", color: "var(--chart-2)", paid: false,
+            when: "任务「广而散」：拆成多块并行且随时改需求",
+            how: "专职经理对接 + 具名 Worker + 实时留言板 + @verifier",
+            notFor: "高度耦合的单点硬难题用 /boost" },
+          { cmd: "/run-workflow", badge: "Python流水线（批）", color: "var(--chart-3)", paid: false,
+            when: "步骤清晰：批处理 N 个文件或固定分阶段流程",
+            how: "写死 Python 脚本（parallel / pipeline）可存盘复用",
+            notFor: "需要自由探索协作的用 /swarm 或 /teamwork" },
+          { cmd: "/teamwork", badge: "甩手甲方（巨）", color: "var(--chart-4)", paid: true,
+            when: "工程「巨而长」：跨天全仓迁移、仿真、科研",
+            how: "先签验收合同 → 独立工区 → 里程碑换经理 + 四重审计",
+            notFor: "几十分钟能完的事太重" }
+        ];
+        stage.innerHTML = `
+          <div class="fade-in stack-md">
+            <div class="divider-bottom">
+              <h3>5 大重型执行指令：一句话不再选错</h3>
+              <p class="subtitle">3 秒口诀：<strong>深用 /boost · 广用 /swarm · 批用 /run-workflow · 巨用 /teamwork</strong></p>
+            </div>
+            <div class="grid-5">
+              ${items.map(it => `
+                <div class="compare-col" style="border-top:3px solid ${it.color};">
+                  <div class="stack-sm">
+                    <div class="row-between">
+                      <span class="mono text-sm font-bold">${it.cmd}</span>
+                      ${it.paid ? `<span class="badge badge-paid">付费</span>` : `<span class="badge badge-app">全员</span>`}
+                    </div>
+                    <div><span class="inline-code font-semi">${it.badge}</span></div>
+                    <div class="text-xs"><strong>最适合：</strong>${it.when}</div>
+                    <div class="text-xs muted"><strong>做法：</strong>${it.how}</div>
+                  </div>
+                  <div class="text-xs muted divider-top">⚠️ ${it.notFor}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (activeCompare === "swarm-teamwork") {
+        stage.innerHTML = `
+          <div class="fade-in stack-md">
+            <div class="divider-bottom">
+              <h3>最容易混的一对：/swarm vs /teamwork</h3>
+              <p class="subtitle">用职场关系记，一辈子不会混：<strong>「随时对接的项目经理」vs「签完合同的甩手甲方」</strong></p>
+            </div>
+            <div class="grid-2">
+              <div class="compare-col" style="border-top:3px solid var(--chart-2);justify-content:flex-start;">
+                <div class="row-between">
+                  <div class="row-gap"><span style="font-size:18px;">🐝</span><code class="mono text-base font-bold">/swarm</code></div>
+                  <div class="row-gap">${renderBadges(["App", "CLI"], false)}</div>
+                </div>
+                <div class="text-xs font-semi" style="color:var(--primary);">比喻：现场拉个工作群 + 配一位随时对接的项目经理</div>
+                <ul class="bullet-list">
+                  <li>✅ <strong>立刻开干、随时改需求：</strong>主对话就是专职经理（不写代码，时刻有空回你）</li>
+                  <li>✅ <strong>全员透明可直连：</strong>实时看留言板，可随时 <code class="inline-code">@某工人</code> 单独叮嘱或换模型</li>
+                  <li>✅ <strong>改当前项目：</strong>直接在你工作区改（冲突时自动分工作副本）</li>
+                  <li>✅ <strong>轻量验收：</strong>配 1 个 <code class="inline-code">@verifier</code>（支持指定不同模型交叉审 Diff + 跑测试）</li>
+                </ul>
+              </div>
+              <div class="compare-col" style="border-top:3px solid var(--chart-4);justify-content:flex-start;">
+                <div class="row-between">
+                  <div class="row-gap"><span style="font-size:18px;">🏗️</span><code class="mono text-base font-bold">/teamwork</code></div>
+                  <div class="row-gap">${renderBadges(["App", "CLI", "IDE"], true)}</div>
+                </div>
+                <div class="text-xs font-semi" style="color:var(--primary);">比喻：正式立项外包给工程部（你是甩手甲方）</div>
+                <ul class="bullet-list">
+                  <li>✅ <strong>先签合同再放手：</strong>Phase 1 访谈定死验收标准，批完后尽量零打扰自动跑</li>
+                  <li>✅ <strong>跨天不失忆：</strong>分里程碑推进，<strong>每过一阶段自动换新经理接班</strong>防上下文变笨</li>
+                  <li>✅ <strong>独立隔离工区：</strong>默认在 <code class="inline-code">~/teamwork_projects/</code> 推进，独占文件所有权</li>
+                  <li>✅ <strong>四道铁闸审计：</strong>Critic 审码 + Challenger 压测 + Auditor 防造假 + Success Auditor 终验</li>
+                </ul>
+              </div>
+            </div>
+            <div class="subbox row-gap text-xs muted" style="align-items:flex-start;flex-wrap:nowrap;">
+              <span style="flex-shrink:0;">💡</span>
+              <span><strong>小纠偏：</strong><code class="inline-code">/teamwork</code> 并不是绝对「锁死不能改」，真要喊停或插话依然可以发消息——只是它的设计初衷是前期把验收标准谈死、中途少打扰你。日常几十分钟能完的并行活，无脑用 <code class="inline-code">/swarm</code> 更轻快还全套餐免费！</span>
+            </div>
+          </div>
+        `;
+      } else if (activeCompare === "workflow-teamwork") {
+        stage.innerHTML = `
+          <div class="fade-in stack-md">
+            <div class="divider-bottom">
+              <h3>/run-workflow vs /teamwork：写死流水线 vs 自治项目部</h3>
+              <p class="subtitle">一句话：<strong>步骤能提前写成代码用 /run-workflow；太复杂必须边探边干用 /teamwork</strong></p>
+            </div>
+            <div class="grid-2">
+              <div class="compare-col" style="border-top:3px solid var(--chart-3);justify-content:flex-start;">
+                <div class="row-between">
+                  <div class="row-gap"><span style="font-size:18px;">⚙️</span><code class="mono text-base font-bold">/run-workflow</code></div>
+                  <div class="row-gap">${renderBadges(["App", "CLI"], false)}</div>
+                </div>
+                <div class="text-xs font-semi" style="color:var(--primary);">比喻：代码写死的「确定性 Python 流水线」</div>
+                <ul class="bullet-list">
+                  <li>✅ <strong>控制流绝对确定：</strong>AI 写 Python 脚本（<code class="inline-code">parallel</code> / <code class="inline-code">pipeline</code>），你批完严格按代码跑</li>
+                  <li>✅ <strong>子代理互不可见：</strong>各跑各的干净上下文，按 JSON Schema 回传汇总</li>
+                  <li>✅ <strong>可存盘反复复用：</strong>脚本保存下来，下次直接一键再跑</li>
+                  <li>📍 <strong>典型场景：</strong>并发审 20 个改动文件、批量扫子包漏洞、固定「测试→修→复测」</li>
+                </ul>
+              </div>
+              <div class="compare-col" style="border-top:3px solid var(--chart-4);justify-content:flex-start;">
+                <div class="row-between">
+                  <div class="row-gap"><span style="font-size:18px;">🏗️</span><code class="mono text-base font-bold">/teamwork</code></div>
+                  <div class="row-gap">${renderBadges(["App", "CLI", "IDE"], true)}</div>
+                </div>
+                <div class="text-xs font-semi" style="color:var(--primary);">比喻：高自治的「跨天工程项目组」</div>
+                <ul class="bullet-list">
+                  <li>✅ <strong>AI 自主拆解探索：</strong>你只定「要什么+怎么验收」，不管「怎么干」</li>
+                  <li>✅ <strong>角色接力互相挑刺：</strong>探索/开发/批评家/挑战者/审计官通过文档接力协作</li>
+                  <li>✅ <strong>一次性重型立项：</strong>建独立项目目录交付完整成品</li>
+                  <li>📍 <strong>典型场景：</strong>全仓框架迁移、从零搭复杂引擎、科研仿真与数学证明</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (activeCompare === "planning") {
+        stage.innerHTML = `
+          <div class="fade-in stack-md">
+            <div class="divider-bottom">
+              <h3>动手前防翻车：/grill-me vs /plan vs 王炸组合</h3>
+              <p class="subtitle">三者都能在改代码前先对齐，区别在于「谁来问」和「出不出审批计划」</p>
+            </div>
+            <div class="grid-3">
+              <div class="compare-col">
+                <div class="stack-sm">
+                  <div class="row-between">
+                    <code class="mono text-base font-bold" style="color:var(--primary);">/grill-me</code>
+                    <span class="inline-code">先问清楚</span>
+                  </div>
+                  <p class="text-xs" style="margin:0;">AI 一题一题给你出<strong>带推荐答案的选择题</strong>，帮你把模糊想法敲实。</p>
+                </div>
+                <div class="text-xs muted divider-top">访谈结束 → <strong>直接开始干活</strong>（不出审批计划卡）</div>
+              </div>
+              <div class="compare-col">
+                <div class="stack-sm">
+                  <div class="row-between">
+                    <code class="mono text-base font-bold" style="color:var(--primary);">/plan</code>
+                    <span class="inline-code">先审方案</span>
+                  </div>
+                  <p class="text-xs" style="margin:0;">AI 先看代码库，写出一份<strong>书面实施计划</strong>（改哪些文件、怎么验）。</p>
+                </div>
+                <div class="text-xs muted divider-top">等你点 <strong>Proceed</strong> 批准 → 才真正改代码</div>
+              </div>
+              <div class="compare-col" style="background:color-mix(in srgb, var(--primary) 11%, var(--content));border-color:color-mix(in srgb, var(--primary) 45%, transparent);">
+                <div class="stack-sm">
+                  <div class="row-between">
+                    <code class="mono text-base font-bold" style="color:var(--primary);">/plan /grill-me</code>
+                    <span class="badge" style="background:var(--primary);color:var(--primary-foreground);">推荐组合</span>
+                  </div>
+                  <p class="text-xs" style="margin:0;"><strong>两步合体：</strong>先逐题把所有边界决策问清楚，再把你的答案落成可审批计划。</p>
+                </div>
+                <div class="text-xs muted divider-top">重要功能/高风险重构的首选起手式，几乎零返工！</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (activeCompare === "timing") {
+        stage.innerHTML = `
+          <div class="fade-in stack-md">
+            <div class="divider-bottom">
+              <h3>定时任务二选一：/schedule vs /automation</h3>
+              <p class="subtitle">核心区别只有一句话：<strong>绑在当前对话</strong> 还是 <strong>独立常驻后台</strong></p>
+            </div>
+            <div class="grid-2">
+              <div class="compare-col" style="justify-content:flex-start;">
+                <div class="row-between">
+                  <div class="row-gap"><span style="font-size:18px;">⏱️</span><code class="mono text-base font-bold">/schedule</code></div>
+                  <div class="row-gap">${renderBadges(["App", "CLI", "IDE"], false)}</div>
+                </div>
+                <div class="text-xs font-semi" style="color:var(--primary);">比喻：当前对话里的「临时闹钟 / 轮询器」</div>
+                <ul class="bullet-list">
+                  <li>✅ <strong>保留记忆：</strong>到点直接唤醒当前对话里的 AI</li>
+                  <li>✅ <strong>灵活定时：</strong>支持「10 分钟后」单次，或每 N 分钟轮询</li>
+                  <li>✅ <strong>可提前取消：</strong>子代理一完成自动提前唤醒</li>
+                  <li>📍 <strong>适用：</strong>盯 CI 变绿、等部署完查日志、中途提醒</li>
+                </ul>
+              </div>
+              <div class="compare-col" style="justify-content:flex-start;">
+                <div class="row-between">
+                  <div class="row-gap"><span style="font-size:18px;">🤖</span><code class="mono text-base font-bold">/automation</code></div>
+                  <div class="row-gap">${renderBadges(["App"], false)}</div>
+                </div>
+                <div class="text-xs font-semi" style="color:var(--primary);">比喻：24 小时值班的「后台定时机器人」</div>
+                <ul class="bullet-list">
+                  <li>✅ <strong>持久常驻：</strong>关掉对话/重启电脑也按时自动触发</li>
+                  <li>✅ <strong>全新会话：</strong>每次跑都从零开始，不串上下文</li>
+                  <li>✅ <strong>自动配权限：</strong>向导引导试跑一次并录制最小权限</li>
+                  <li>📍 <strong>适用：</strong>每日晨报、每周 PR 巡检、夜间全量测试</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (activeCompare === "context") {
+        stage.innerHTML = `
+          <div class="fade-in stack-md">
+            <div class="divider-bottom">
+              <h3>操控对话时间线：4 个上下文神器</h3>
+              <p class="subtitle">看懂下面这张时间线图，长对话永不乱</p>
+            </div>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 760 210" style="width:100%;min-width:540px;height:auto;display:block;" aria-label="上下文指令示意图">
+                <line x1="40" y1="95" x2="720" y2="95" stroke="var(--border)" stroke-width="3" />
+                <circle cx="80" cy="95" r="8" fill="var(--muted-foreground)" />
+                <circle cx="170" cy="95" r="8" fill="var(--muted-foreground)" />
+                <circle cx="260" cy="95" r="8" fill="var(--primary)" />
+                <circle cx="430" cy="95" r="10" fill="var(--chart-2)" />
+                <circle cx="570" cy="95" r="8" fill="var(--primary)" />
+                <circle cx="690" cy="95" r="8" fill="var(--primary)" />
+                <path d="M 255 82 Q 165 25 88 82" fill="none" stroke="var(--warning)" stroke-width="2.5" stroke-dasharray="5 4" />
+                <polygon points="84,84 95,77 92,89" fill="var(--warning)" />
+                <rect x="115" y="18" width="118" height="28" rx="6" fill="var(--card)" stroke="var(--warning)" />
+                <text x="174" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)" font-family="monospace">/rewind 回滚</text>
+                <rect x="330" y="75" width="142" height="40" rx="20" fill="var(--card)" stroke="var(--chart-2)" stroke-width="2" />
+                <text x="401" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)" font-family="monospace">/compact 压胶囊</text>
+                <path d="M 570 87 Q 590 42 645 42" fill="none" stroke="var(--chart-1)" stroke-width="2.5" stroke-dasharray="4 4" />
+                <rect x="645" y="24" width="104" height="34" rx="8" fill="var(--card)" stroke="var(--chart-1)" />
+                <text x="697" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)" font-family="monospace">/btw</text>
+                <text x="697" y="53" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">只读问完即走</text>
+                <path d="M 570 103 Q 595 162 645 162" fill="none" stroke="var(--chart-3)" stroke-width="2.5" />
+                <rect x="645" y="144" width="104" height="34" rx="8" fill="var(--card)" stroke="var(--chart-3)" />
+                <text x="697" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)" font-family="monospace">/fork</text>
+                <text x="697" y="173" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">复制新平行会话</text>
+                <text x="80" y="122" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">第 1 轮</text>
+                <text x="260" y="122" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">第 N 轮</text>
+                <text x="690" y="122" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">主线继续</text>
+              </svg>
+            </div>
+            <div class="grid-4">
+              <div class="subbox stack-sm">
+                <div class="row-between"><code class="mono text-xs font-bold">/btw</code><span class="badge badge-app">全平台</span></div>
+                <div class="text-xs muted">只读旁路速查，不打断主线，不占主对话 Token。</div>
+              </div>
+              <div class="subbox stack-sm">
+                <div class="row-between"><code class="mono text-xs font-bold">/compact</code><span class="badge badge-app">App·CLI</span></div>
+                <div class="text-xs muted">把冗长历史压成检查点摘要，轻装继续干当前任务。</div>
+              </div>
+              <div class="subbox stack-sm">
+                <div class="row-between"><code class="mono text-xs font-bold">/fork</code><span class="badge badge-cli">CLI</span></div>
+                <div class="text-xs muted">克隆出一条新会话，分头试两种技术方案。</div>
+              </div>
+              <div class="subbox stack-sm">
+                <div class="row-between"><code class="mono text-xs font-bold">/rewind</code><span class="badge badge-cli">CLI</span></div>
+                <div class="text-xs muted">聊偏了直接回滚到前面某条消息重来（别名 /undo）。</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById("compare-pills").addEventListener("click", e => {
+      const btn = e.target.closest("[data-cmp]");
+      if (!btn) return;
+      activeCompare = btn.dataset.cmp;
+      document.querySelectorAll("#compare-pills .chip-pill").forEach(b => b.classList.toggle("active", b === btn));
+      renderCompare();
+    });
+
+    // ===================== TAB 3: CHEATSHEET =====================
+    let cheatState = { scope: "core", cat: "全部", surface: "all", query: "", expanded: null };
+    const CATEGORIES = ["全部", "规划", "委托", "效率", "会话", "定制", "CLI配置"];
+
+    function renderCatFilters() {
+      const wrap = document.getElementById("cat-filters");
+      wrap.innerHTML = CATEGORIES.map(c =>
+        `<button data-cat="${c}" class="chip-sq ${cheatState.cat === c ? "active" : ""}">${c}</button>`
+      ).join("");
+      wrap.querySelectorAll("[data-cat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          cheatState.cat = btn.dataset.cat;
+          if (cheatState.cat === "CLI配置" && cheatState.scope === "core") {
+            cheatState.scope = "all";
+            syncScopeButtons();
+          }
+          renderCatFilters();
+          renderCheatGrid();
+        });
+      });
+    }
+
+    function syncScopeButtons() {
+      document.getElementById("scope-core").classList.toggle("active", cheatState.scope === "core");
+      document.getElementById("scope-all").classList.toggle("active", cheatState.scope === "all");
+    }
+
+    function renderCheatGrid() {
+      const q = cheatState.query.trim().toLowerCase();
+      const list = ALL_COMMANDS.filter(item => {
+        if (!q && cheatState.scope === "core" && !item.core) return false;
+        if (cheatState.cat !== "全部" && item.cat !== cheatState.cat) return false;
+        if (cheatState.surface !== "all" && !item.surfaces.includes(cheatState.surface)) return false;
+        if (q) {
+          const hay = `${item.cmd} ${item.alias || ""} ${item.short} ${item.detail} ${item.cat}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      });
+
+      document.getElementById("cheat-count").textContent =
+        q ? `搜索命中 ${list.length} 条（已自动搜全量）` : `显示 ${list.length} 条指令`;
+
+      const grid = document.getElementById("cheat-grid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="card text-xs muted" style="grid-column:1/-1;text-align:center;padding:32px;">没有匹配的指令，试试清空关键词或切到「显示全部」</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        const isOpen = cheatState.expanded === item.cmd;
+        return `
+          <div class="cmd-card ${isOpen ? "open" : ""}" data-cmd="${item.cmd}">
+            <div class="stack-sm">
+              <div class="row-between">
+                <div class="row-gap" style="min-width:0;">
+                  <code class="mono text-sm font-bold truncate" style="color:var(--primary);">${item.cmd}</code>
+                  ${item.alias ? `<span class="mono text-xs muted truncate">${item.alias}</span>` : ""}
+                </div>
+                <span class="text-xs muted">${isOpen ? "▲" : "▼"}</span>
+              </div>
+              <div class="text-xs font-semi">${item.short}</div>
+            </div>
+            <div class="row-between">
+              <div class="row-gap">${renderBadges(item.surfaces, item.paid)}</div>
+              <span class="text-xs muted">${item.cat}</span>
+            </div>
+            ${isOpen ? `
+              <div class="divider-top stack-sm fade-in">
+                <div class="text-xs muted">${item.detail}</div>
+                <div class="copy-box" style="padding:8px 10px;">
+                  <code class="mono text-xs" style="color:var(--code-foreground);word-break:break-all;">${escapeHtml(item.example)}</code>
+                  <button class="btn-secondary copy-mini" data-copy="${escapeHtml(item.example)}">复制</button>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".cmd-card").forEach(card => {
+        card.addEventListener("click", e => {
+          const copyBtn = e.target.closest(".copy-mini");
+          if (copyBtn) {
+            e.stopPropagation();
+            copyText(copyBtn.dataset.copy);
+            return;
+          }
+          const c = card.dataset.cmd;
+          cheatState.expanded = cheatState.expanded === c ? null : c;
+          renderCheatGrid();
+        });
+      });
+    }
+
+    document.getElementById("scope-core").addEventListener("click", () => {
+      cheatState.scope = "core";
+      if (cheatState.cat === "CLI配置") cheatState.cat = "全部";
+      syncScopeButtons();
+      renderCatFilters();
+      renderCheatGrid();
+    });
+    document.getElementById("scope-all").addEventListener("click", () => {
+      cheatState.scope = "all";
+      syncScopeButtons();
+      renderCheatGrid();
+    });
+    document.getElementById("surface-filters").addEventListener("click", e => {
+      const btn = e.target.closest("[data-surf]");
+      if (!btn) return;
+      cheatState.surface = btn.dataset.surf;
+      document.querySelectorAll("#surface-filters .chip-sq").forEach(b => b.classList.toggle("active", b === btn));
+      renderCheatGrid();
+    });
+    document.getElementById("search-input").addEventListener("input", e => {
+      cheatState.query = e.target.value;
+      renderCheatGrid();
+    });
+
+    // ===================== TAB 4: QUIZ =====================
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = null;
+
+    function renderQuiz() {
+      const box = document.getElementById("quiz-container");
+      if (quizIdx >= QUIZ_DATA.length) {
+        const pct = Math.round((quizScore / QUIZ_DATA.length) * 100);
+        const title = pct === 100 ? "🏆 满级通关！你已经彻底掌握 Antigravity 指令" :
+                      pct >= 70 ? "🎉 很稳！日常核心指令基本拿捏了" :
+                                  "💡 再翻 1 分钟「易混对比」，马上全对";
+        box.innerHTML = `
+          <div class="stack-md fade-in" style="text-align:center;padding:24px 8px;align-items:center;">
+            <div style="font-size:36px;font-weight:800;color:var(--primary);">${quizScore} / ${QUIZ_DATA.length}</div>
+            <div class="text-base font-bold">${title}</div>
+            <div class="text-xs muted">核心口诀：深用 <code class="inline-code">/boost</code> · 广用 <code class="inline-code">/swarm</code>（随时对接经理）· 批用 <code class="inline-code">/run-workflow</code>（Python 流水线）· 巨用 <code class="inline-code">/teamwork</code>（甩手甲方）。</div>
+            <button id="quiz-restart" class="btn-primary">再测一次</button>
+          </div>
+        `;
+        document.getElementById("quiz-restart").addEventListener("click", () => {
+          quizIdx = 0; quizScore = 0; quizAnswered = null;
+          renderQuiz();
+        });
+        return;
+      }
+
+      const cur = QUIZ_DATA[quizIdx];
+      const progress = Math.round(((quizIdx + (quizAnswered !== null ? 1 : 0)) / QUIZ_DATA.length) * 100);
+
+      box.innerHTML = `
+        <div class="stack-md fade-in">
+          <div class="row-between text-xs muted">
+            <span>第 ${quizIdx + 1} / ${QUIZ_DATA.length} 题</span>
+            <span>当前答对：${quizScore}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${progress}%;"></div>
+          </div>
+
+          <div class="text-base font-bold">${cur.q}</div>
+
+          <div class="grid-2">
+            ${cur.opts.map((opt, i) => {
+              let cls = "";
+              if (quizAnswered !== null) {
+                if (i === cur.ans) cls = "correct";
+                else if (i === quizAnswered) cls = "wrong";
+              }
+              return `
+                <button data-opt="${i}" ${quizAnswered !== null ? "disabled" : ""} class="quiz-opt mono ${cls}">
+                  <span>${opt}</span>
+                  ${quizAnswered !== null && i === cur.ans ? `<span class="text-xs" style="font-family:inherit;color:var(--success);">✓ 正确</span>` : ""}
+                  ${quizAnswered !== null && i === quizAnswered && i !== cur.ans ? `<span class="text-xs" style="font-family:inherit;color:var(--error);">✗</span>` : ""}
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          ${quizAnswered !== null ? `
+            <div class="subbox row-between fade-in" style="gap:12px;">
+              <div class="text-xs" style="flex:1;">
+                <strong style="color:${quizAnswered === cur.ans ? "var(--success)" : "var(--warning)"};">
+                  ${quizAnswered === cur.ans ? "答对了！" : "正解是 " + cur.opts[cur.ans] + "："}
+                </strong>
+                ${cur.why}
+              </div>
+              <button id="quiz-next" class="btn-primary">${quizIdx < QUIZ_DATA.length - 1 ? "下一题 →" : "看成绩"}</button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+
+      box.querySelectorAll("[data-opt]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const picked = Number(btn.dataset.opt);
+          quizAnswered = picked;
+          if (picked === cur.ans) quizScore++;
+          renderQuiz();
+        });
+      });
+
+      const nextBtn = document.getElementById("quiz-next");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          quizIdx++;
+          quizAnswered = null;
+          renderQuiz();
+        });
+      }
+    }
+
+    // ===================== TAB SWITCHING =====================
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".panel").forEach(p => {
+          p.classList.toggle("hidden", p.id !== `tab-${target}`);
+        });
+      });
+    });
+
+    // ===================== INIT =====================
+    const coreCount = ALL_COMMANDS.filter(x => x.core).length;
+    document.getElementById("scope-core").textContent = `核心必学 (${coreCount})`;
+    document.getElementById("scope-all").textContent = `显示全部 (${ALL_COMMANDS.length})`;
+    renderScenarioGrid();
+    renderScenarioStage();
+    renderCompare();
+    renderCatFilters();
+    renderCheatGrid();
+    renderQuiz();
+  </script>
+</body>
+</html>

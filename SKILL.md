@@ -1,7 +1,7 @@
 ---
 name: antigravity-tips
-version: 0.1.0
-description: Google Antigravity 实战经验笔记本的导航与维护 Skill（OKF v0.3 格式）。当用户询问 Antigravity 使用技巧、避坑经验（如 Subagent 模型档位映射、Orchestrator 自动切模型与缓存清零、双工对话成熟度、Swarm 模式总调度提示词），或要求往本笔记本新增、更新、复测或淘汰 Antigravity 经验时使用。
+version: 0.2.0
+description: Google Antigravity 实战经验笔记本的导航与维护 Skill（OKF v0.3 格式）。当用户询问 Antigravity 使用技巧、斜杠指令选型与区别（如 `/boost` `/swarm` `/teamwork` `/run-workflow` `/schedule` `/automation` 等，配套离线交互式 HTML 速学页）、避坑经验（如 Subagent 模型档位映射、Orchestrator 自动切模型与缓存清零、双工对话成熟度、Swarm 模式总调度提示词），或要求往本笔记本新增、更新、复测或淘汰 Antigravity 经验时使用。
 ---
 
 # Antigravity Tips · 笔记本导航 Skill
@@ -27,6 +27,7 @@ description: Google Antigravity 实战经验笔记本的导航与维护 Skill（
 | Orchestrator 自动切模型原理、提示词缓存清零代价 | [`notes/pitfalls/orchestrator-cache-reset.md`](notes/pitfalls/orchestrator-cache-reset.md) |
 | 双工对话（边执行边交互）当前成熟度与使用边界 | [`notes/capabilities/duplex-conversation.md`](notes/capabilities/duplex-conversation.md) |
 | `/swarm` 项目总调度提示词（Carbon / Neon / Hydrogen 三档分工） | [`notes/prompts/swarm-orchestrator.md`](notes/prompts/swarm-orchestrator.md) |
+| Antigravity `/` 斜杠指令选型、`/boost` `/swarm` `/teamwork` `/run-workflow` 通俗区别与交互式 HTML 教程 | [`notes/guides/slash-commands.md`](notes/guides/slash-commands.md) · [`guides/antigravity-commands-guide.html`](guides/antigravity-commands-guide.html) |
 
 ## 2. 追加与维护笔记（Produce / Maintain）
 
@@ -41,6 +42,7 @@ description: Google Antigravity 实战经验笔记本的导航与维护 Skill（
 - `notes/pitfalls/`：`type: Pitfall` —— 踩坑、反直觉行为、机制逆向结论
 - `notes/capabilities/`：`type: Capability Assessment` —— 特性实测、成熟度评估、边界结论
 - `notes/prompts/`：`type: Prompt Template` —— 实战提示词、调度/工作流模板
+- `notes/guides/`：`type: Playbook` —— 指令速查、场景选型手册与操作指南（配套离线交互式 HTML 放在仓库根 `guides/` 目录）
 - 后续出现新主题域（如配置、CLI、插件等）可在 `notes/` 下新建平级子目录并补齐无 frontmatter 的 `index.md`。
 
 ### 完整 OKF v0.3 笔记模板

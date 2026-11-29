@@ -22,6 +22,8 @@ antigravity-tips/
 ├── references/
 │   ├── OKF-SPEC.md                      # 官方 OKF v0.3 规范原文（内置）
 │   └── OKF-LICENSE.md                   # OKF 规范 Apache-2.0 协议
+├── guides/
+│   └── antigravity-commands-guide.html  # 零依赖离线交互式 `/` 指令速学网页
 └── notes/                               # OKF v0.3 知识包根目录
     ├── index.md                         # 总索引（含 okf_version: "0.3" 与包元数据）
     ├── log.md                           # ISO 日期生命周期日志
@@ -32,15 +34,19 @@ antigravity-tips/
     ├── capabilities/                    # 特性实测与成熟度评估
     │   ├── index.md
     │   └── duplex-conversation.md       # 双工对话能力与成熟度实测
-    └── prompts/                         # 实战提示词与调度模板
+    ├── prompts/                         # 实战提示词与调度模板
+    │   ├── index.md
+    │   └── swarm-orchestrator.md        # Swarm 模式总调度提示词（三档模型分工）
+    └── guides/                          # 指令选型与速学手册
         ├── index.md
-        └── swarm-orchestrator.md        # Swarm 模式总调度提示词（三档模型分工）
+        └── slash-commands.md            # `/` 斜杠指令速查与通俗选型指南
 ```
 
 ## 当前收录速览
 
 | 分类 | 主题 | 一句话要点 |
 |---|---|---|
+| 速学指南 | [Antigravity 斜杠指令速查与选型指南](notes/guides/slash-commands.md)（[交互式离线 HTML](guides/antigravity-commands-guide.html)） | 深用 `/boost` · 广用 `/swarm`（随时对接经理）· 批用 `/run-workflow`（Python 流水线）· 巨用 `/teamwork`（甩手甲方），附 49 条指令交互速查与 30 秒测验 |
 | 避坑 / 机制 | [Subagent 模型档位映射大坑](notes/pitfalls/subagent-model-mapping.md) | 显式请求 `pro` 固定映射 `gemini-4-hydrogen-xhigh`；Neon 会话要求高阶 subagent 反而会降级 |
 | 避坑 / 机制 | [Orchestrator 自动切模型与缓存清零](notes/pitfalls/orchestrator-cache-reset.md) | 内置编排器自动切模型会导致提示词缓存（Prompt Cache）清零 |
 | 特性实测 | [双工对话成熟度实测](notes/capabilities/duplex-conversation.md) | 支持边执行边对话，但当前成熟度有限，关键任务慎依赖中途插话 |
