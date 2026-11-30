@@ -25,3 +25,8 @@ license: Apache-2.0
 
 * [Guides & Playbooks](guides/) - Antigravity 核心指令、工作流选型与配套交互式速学手册。
 * [Antigravity 斜杠指令速查与选型指南](guides/slash-commands.md) - 覆盖 App / CLI / IDE 全部 `/` 指令的场景选型口诀、易混指令通俗对比（含 `/boost` `/swarm` `/teamwork` `/run-workflow`），配套交互式离线 HTML 速学页。
+
+# Ecosystem & References
+
+* [Ecosystem & References](ecosystem/) - 值得引用的 Antigravity 社区开源插件、工具与扩展资料。
+* [Agy Powertools — Antigravity 2.0 原生界面增强插件](ecosystem/agy-powertools.md) - 开源的 Antigravity 2.0 无侵入原生增强插件（MIT），提供 12 语言界面汉化、上下文/缓存与双环额度监控、本地用量看板、会话分支与原位编辑、多账号与免 TUN 代理等能力。

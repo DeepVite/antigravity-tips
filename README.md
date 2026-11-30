@@ -37,16 +37,20 @@ antigravity-tips/
     ├── prompts/                         # 实战提示词与调度模板
     │   ├── index.md
     │   └── swarm-orchestrator.md        # Swarm 模式总调度提示词（三档模型分工）
-    └── guides/                          # 指令选型与速学手册
+    ├── guides/                          # 指令选型与速学手册
+    │   ├── index.md
+    │   └── slash-commands.md            # `/` 斜杠指令速查与通俗选型指南
+    └── ecosystem/                       # 社区开源插件与生态资料引用
         ├── index.md
-        └── slash-commands.md            # `/` 斜杠指令速查与通俗选型指南
+        └── agy-powertools.md            # Agy Powertools（Antigravity 2.0 原生增强插件）
 ```
 
 ## 当前收录速览
 
 | 分类 | 主题 | 一句话要点 |
 |---|---|---|
-| 速学指南 | [Antigravity 斜杠指令速查与选型指南](notes/guides/slash-commands.md)（[交互式离线 HTML](guides/antigravity-commands-guide.html)） | 深用 `/boost` · 广用 `/swarm`（随时对接经理）· 批用 `/run-workflow`（Python 流水线）· 巨用 `/teamwork`（甩手甲方），附 49 条指令交互速查与 30 秒测验 |
+| 速学指南 | [Antigravity 斜杠指令速查与选型指南](notes/guides/slash-commands.md)（[交互式离线 HTML](guides/antigravity-commands-guide.html)） | 深用 `/boost` · 广用 `/swarm`（随时对接经理）· 批用 `/run-workflow`（Python 流水线）· 巨用 `/teamwork`（甩手甲方），附 49 条指令交互速查与 42 题四学段刷题 |
+| 生态参考 | [Agy Powertools — Antigravity 2.0 原生界面增强插件](notes/ecosystem/agy-powertools.md) | 引用 [WhiteBr1ck/agy-powertools](https://github.com/WhiteBr1ck/agy-powertools)（MIT）：无侵入挂载实现 12 语言汉化、上下文/缓存与双环额度监控、本地用量看板、会话分支与原位编辑等 |
 | 避坑 / 机制 | [Subagent 模型档位映射大坑](notes/pitfalls/subagent-model-mapping.md) | 显式请求 `pro` 固定映射 `gemini-4-hydrogen-xhigh`；Neon 会话要求高阶 subagent 反而会降级 |
 | 避坑 / 机制 | [Orchestrator 自动切模型与缓存清零](notes/pitfalls/orchestrator-cache-reset.md) | 内置编排器自动切模型会导致提示词缓存（Prompt Cache）清零 |
 | 特性实测 | [双工对话成熟度实测](notes/capabilities/duplex-conversation.md) | 支持边执行边对话，但当前成熟度有限，关键任务慎依赖中途插话 |
