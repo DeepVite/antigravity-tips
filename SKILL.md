@@ -83,7 +83,7 @@ sources:
 2. **禁止自写 `verified`**：Agent 生成或修改内容后**不得**替人类写 `verified`；仅当具名人类明确审阅签字后，才追加 `verified: { by: "human:<id>", at: "..." }`。
 3. **同步更新索引**：新增/改名/调整摘要后，必须同步更新所属子目录 `index.md`（**无 frontmatter**）及必要的 `notes/index.md`（保留顶部 `okf_version: "0.3"` 等元数据块）。
 4. **淘汰不静默删除**：旧结论失效时保留原文件，改 `status: deprecated`、有替代则写 `superseded_by: /path/to/new.md`，并在 `notes/log.md` 头部追加一条 ISO 日期（`## YYYY-MM-DD`）生命周期记录（日常小改不写 `log.md`）。
-5. **脱敏红线**：本仓为公开笔记本，绝不写入个人账号、密钥、内网地址或灰色补丁信息；本机个性化事实只记入被 `.gitignore` 忽略的同目录 `memory.md`。
+5. **脱敏红线**：本仓为公开笔记本，绝不写入个人账号、密钥、内网地址或灰色补丁信息；本机个性化事实只记入被 `.gitignore` 忽略的同目录 `skill-memory.md`。
 6. **提交前校验**：若本机已安装 `okf-skills`，写完运行：
    ```bash
    uv run <okf-skills>/skills/validate/scripts/okf_validate.py notes --strict --lint
